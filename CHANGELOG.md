@@ -2,6 +2,13 @@
 
 All notable changes to Random Tile Marker. Newest version first.
 
+## [1.1.1] – Fix: Colored detail panel for the ? tile
+
+### Added
+- The detail panel of the "?" tile ("Random" and its description) is
+  colored like a character's panel with the "?" tile's level, including the
+  Nightmare border.
+
 ## [1.1.0] – Feature: Records for the ? tile
 
 ### Added

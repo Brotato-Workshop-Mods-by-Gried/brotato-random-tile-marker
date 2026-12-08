@@ -11,6 +11,7 @@ extends "res://ui/menus/run/character_selection.gd"
 #   Avg. difficulty beaten
 #   Danger 2
 # Values come from the inventory extension, so panel and tile always agree.
+# The "?" detail panel (left) gets the same tier coloring as the tile.
 
 const RTM_MIN_DIFFICULTY := 0
 const RTM_MAX_DIFFICULTY := 6  # Nightmare
@@ -58,9 +59,26 @@ func _rtm_show_random_records() -> void:
 	_info_panel._max_endless_title.text = "Avg. difficulty beaten"
 	_info_panel._max_endless_value.text = _rtm_difficulty_name(average) if average >= 0 else tr("NO_RECORDS_YET")
 
+	var tier: int = _inventory1.rtm_get_tier(average)
 	var stylebox = _info_panel.get_stylebox("panel").duplicate()
-	ItemService.change_panel_stylebox_from_tier(stylebox, _inventory1.rtm_get_tier(average), false, get_node_or_null("%frame_infopanel"))
+	ItemService.change_panel_stylebox_from_tier(stylebox, tier, false, get_node_or_null("%frame_infopanel"))
 	_info_panel.add_stylebox_override("panel", stylebox)
+
+	_rtm_color_detail_panel(tier)
+
+
+# The detail panel (left, "Random" + description) like a character's one:
+# vanilla's set_custom_data hides its frame and keeps the last character's
+# colors; color it with the "?" tier instead, Nightmare frame included
+# (same call as CharacterPanelUI._update_stylebox).
+func _rtm_color_detail_panel(tier: int) -> void:
+	var panel = _get_panels()[0]
+	if panel == null:
+		return
+	panel.remove_stylebox_override("panel")
+	var stylebox = panel.get_stylebox("panel").duplicate()
+	ItemService.change_panel_stylebox_from_tier(stylebox, tier, false, panel._frame)
+	panel.add_stylebox_override("panel", stylebox)
 
 
 func _rtm_difficulty_name(difficulty: int) -> String:
