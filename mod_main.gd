@@ -15,5 +15,6 @@ func _init() -> void:
 	var ext_dir = mod_dir_path.plus_file("extensions")
 
 	ModLoaderMod.install_script_extension(ext_dir.plus_file("ui/menus/run/character_selection_inventory.gd"))
+	ModLoaderMod.install_script_extension(ext_dir.plus_file("ui/menus/run/character_selection.gd"))
 
 	ModLoaderLog.info("Installed script extensions", LOG_NAME)

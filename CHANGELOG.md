@@ -2,6 +2,16 @@
 
 All notable changes to Random Tile Marker. Newest version first.
 
+## [1.1.0] – Feature: Records for the ? tile
+
+### Added
+- Focusing the "?" tile now shows the Records panel (vanilla hides it):
+  under "Max difficulty beaten" one row per difficulty, Danger 0 to
+  Nightmare, with how many unlocked characters have that difficulty as
+  their max beaten on the selected map; then "Avg. difficulty beaten" with
+  the level the "?" tile is colored with. The panel is colored the same way
+  and updates when you switch maps (single player only, like vanilla).
+
 ## [1.0.0] - 2026-12-07 – First release
 
 ### Added

@@ -26,3 +26,23 @@ Examples:
 | `-, -, -, 0`           | "-" (plain) |
 | `6, 6, 6, 5`           | Danger 5    |
 | `6, 6, 6, 6`           | Nightmare   |
+
+## Records panel
+
+When the **?** tile is focused, the Records panel next to it (hidden for the
+? tile in vanilla) shows the breakdown behind the color:
+
+```
+Max difficulty beaten
+Danger 0 - 2
+Danger 1 - 3
+...
+Nightmare - 1
+Avg. difficulty beaten
+Danger 1
+```
+
+Each row counts the unlocked characters whose max difficulty beaten on the
+selected map is exactly that level. Characters without a win ("-") have no
+row but still count toward the average. Single player only, like the
+vanilla panel.

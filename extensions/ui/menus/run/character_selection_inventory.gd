@@ -41,34 +41,47 @@ func _rtm_get_char_value(char_hash: int, zone_id: int) -> int:
 	return lowest
 
 
-func _rtm_update_random_element_color(zone_id: int) -> void:
-	var random_el = null
+# Max difficulty beaten (-1 = "-") of every unlocked character on the map.
+# Also used by the "?" records panel (character_selection.gd extension).
+func rtm_get_values(zone_id: int) -> Array:
 	var values: Array = []
-
 	for element in get_children():
-		if element.is_random:
-			random_el = element
-			continue
-		if element.item == null or element.item.is_locked:
+		if element.is_random or element.item == null or element.item.is_locked:
 			continue
 		values.append(_rtm_get_char_value(element.item.my_id_hash, zone_id))
+	return values
 
-	if random_el == null or values.empty():
-		return
 
-	# Average rounded down: [1,1,1,3,3,3] -> 2, [-,0,0,1,1,1,5] -> 1
+# Average rounded down: [1,1,1,3,3,3] -> 2, [-,0,0,1,1,1,5] -> 1
+func rtm_get_average(values: Array) -> int:
+	if values.empty():
+		return -1
 	var total := 0
 	for value in values:
 		total += value
-	var average: int = int(floor(float(total) / values.size()))
+	return int(floor(float(total) / values.size()))
 
-	var tier: int
+
+func rtm_get_tier(average: int) -> int:
 	if average < 0:
-		tier = Tier.COMMON
-	elif average == 0:
-		tier = Tier.DANGER_0
-	else:
-		tier = average
+		return Tier.COMMON
+	if average == 0:
+		return Tier.DANGER_0
+	return average
+
+
+func _rtm_update_random_element_color(zone_id: int) -> void:
+	var random_el = null
+	for element in get_children():
+		if element.is_random:
+			random_el = element
+			break
+
+	var values := rtm_get_values(zone_id)
+	if random_el == null or values.empty():
+		return
+
+	var tier := rtm_get_tier(rtm_get_average(values))
 
 	var stylebox = random_el.get_stylebox("normal").duplicate()
 	ItemService.change_inventory_element_stylebox_from_tier(stylebox, tier, 0.25, random_el._frame_panel)
