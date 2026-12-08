@@ -16,7 +16,14 @@ extends "res://ui/menus/run/character_selection.gd"
 const RTM_MIN_DIFFICULTY := 0
 const RTM_MAX_DIFFICULTY := 6  # Nightmare
 
+# The Records panel's content area is 440 px high (500 minus margins). With
+# the vanilla spacing of 25 between scroll icon, "Records" and the values the
+# 7 rows + average need ~445 px, the panel grows and a scrollbar appears.
+# For "?" the spacing is reduced so the panel keeps the vanilla height.
+const RTM_RANDOM_SEPARATION := 8
+
 var _rtm_random_shown := false
+var _rtm_vanilla_separation := -1
 
 
 func _on_element_focused(element: InventoryElement, inventory_player_index: int, displayPanelData: bool = true) -> void:
@@ -29,8 +36,20 @@ func _on_element_focused(element: InventoryElement, inventory_player_index: int,
 		and _player_characters[0] == null
 	)
 
+	_rtm_set_compact(_rtm_random_shown)
 	if _rtm_random_shown:
 		_rtm_show_random_records()
+
+
+# Spacing of the panel's main VBox (scroll icon / "Records" / values).
+func _rtm_set_compact(compact: bool) -> void:
+	var vbox = _info_panel.get_node_or_null("MarginContainer/VBoxContainer")
+	if vbox == null:
+		return
+	if _rtm_vanilla_separation < 0:
+		_rtm_vanilla_separation = vbox.get_constant("separation")
+	var separation: int = RTM_RANDOM_SEPARATION if compact else _rtm_vanilla_separation
+	vbox.add_constant_override("separation", separation)
 
 
 # Vanilla reloads the last character's panel on map change, which would

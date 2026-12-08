@@ -2,14 +2,22 @@
 
 All notable changes to Random Tile Marker. Newest version first.
 
-## [1.1.1] – Fix: Colored detail panel for the ? tile
+## [1.1.2] - 2026-12-08 – Fix: Scrollbar on the ? tile
+
+### Fixed
+- Focusing the "?" tile showed a scrollbar: its Records panel was taller
+  than the vanilla one. The spacing between the scroll icon, "Records" and
+  the rows is now smaller for the "?" tile, so the panel keeps the vanilla
+  height. Characters keep the vanilla spacing.
+
+## [1.1.1] - 2026-12-08 – Fix: Colored detail panel for the ? tile
 
 ### Added
 - The detail panel of the "?" tile ("Random" and its description) is
   colored like a character's panel with the "?" tile's level, including the
   Nightmare border.
 
-## [1.1.0] – Feature: Records for the ? tile
+## [1.1.0] - 2026-12-08 – Feature: Records for the ? tile
 
 ### Added
 - Focusing the "?" tile now shows the Records panel (vanilla hides it):

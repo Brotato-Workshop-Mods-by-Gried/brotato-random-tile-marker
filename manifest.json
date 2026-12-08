@@ -1,7 +1,7 @@
 {
 	"name": "RandomTileMarker",
 	"namespace": "GriEd",
-	"version_number": "1.1.1",
+	"version_number": "1.1.2",
 	"description": "Colors the \"?\" random-character tile in character selection like a character tile: background and Nightmare border show the average difficulty beaten by your unlocked characters on the selected map (rounded down, so Nightmare only when all of them have beaten it).",
 	"website_url": "",
 	"dependencies": [],
